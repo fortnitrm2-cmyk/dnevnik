@@ -153,7 +153,7 @@ public class GameActivity extends Activity {
         button(games, "🧠 Быстрый счёт", this::mathGame);
         button(games, "🃏 Найди пары", this::memoryGame);
         button(games, "🔤 Собери слово", this::wordGame);
-        button(root, "← Вернуться в дневник", this::finish);
+        button(root, "← Вернуться в дневник", this::leaveGame);
         timer.postDelayed(new Runnable() {
             public void run() {
                 add(passive());
@@ -373,7 +373,9 @@ public class GameActivity extends Activity {
         button(root, "Ещё раз / к улучшениям", this::clicker);
     }
 
-    private void finish() {
-        finishGame("session", 0);
+    private void leaveGame() {
+        timer.removeCallbacksAndMessages(null);
+        add(0);
+        super.finish();
     }
 }
